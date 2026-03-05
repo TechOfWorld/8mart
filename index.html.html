@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Mart – Qadınlar Günü</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #e8365d;
+            --deep: #8b0033;
+            --blush: #ffd6e0;
+            --gold: #f5c842;
+            --cream: #fff7f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--cream);
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* === BACKGROUND PETALS === */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(232,54,93,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(245,200,66,0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(255,214,224,0.5) 0%, transparent 60%),
+                #fff7f0;
+            z-index: 0;
+        }
+
+        /* === FALLING PETALS === */
+        .petals-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            top: -60px;
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+
+        .petal svg { display: block; }
+
+        @keyframes fall {
+            0%   { transform: translateY(0) rotate(0deg) scale(1);    opacity: 0; }
+            5%   { opacity: 0.85; }
+            90%  { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(720deg) scale(0.6); opacity: 0; }
+        }
+
+        /* === MAIN CARD === */
+        .card {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            animation: cardIn 1.2s cubic-bezier(.16,1,.3,1) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.94); }
+            to   { opacity: 1; transform: translateY(0)   scale(1); }
+        }
+
+        /* === BIG 8 === */
+        .eight-wrap {
+            position: relative;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .eight {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: clamp(130px, 45vw, 260px);
+            color: transparent;
+            background: linear-gradient(160deg, #e8365d 0%, #8b0033 55%, #f5c842 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            display: inline-block;
+            animation: eightPop 1.4s cubic-bezier(.16,1,.3,1) .2s both, eightGlow 3s ease-in-out 2s infinite;
+            filter: drop-shadow(0 8px 32px rgba(232,54,93,0.25));
+        }
+
+        @keyframes eightPop {
+            0%  { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+            70% { transform: scale(1.06) rotate(2deg); }
+            100%{ opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes eightGlow {
+            0%,100% { filter: drop-shadow(0 8px 32px rgba(232,54,93,0.25)); }
+            50%      { filter: drop-shadow(0 8px 48px rgba(232,54,93,0.55)); }
+        }
+
+        /* === GOLD LINE === */
+        .line {
+            width: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--rose), transparent);
+            margin: 4px auto 20px;
+            animation: lineGrow 1s ease 1.5s forwards;
+        }
+        @keyframes lineGrow { to { width: min(420px, 80vw); } }
+
+        /* === MARCH TEXT === */
+        .mart-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(32px, 9vw, 68px);
+            color: var(--deep);
+            opacity: 0;
+            transform: translateY(18px);
+            animation: slideUp .9s ease 1.8s forwards;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 16px rgba(139,0,51,0.15);
+            padding: 0 16px;
+        }
+
+        /* === TAGLINE === */
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: clamp(11px, 3.2vw, 20px);
+            color: rgba(139,0,51,0.65);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 12px;
+            opacity: 0;
+            animation: slideUp .9s ease 2.2s forwards;
+            padding: 0 16px;
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === SPARKLES === */
+        .sparkles {
+            position: absolute;
+            inset: -60px;
+            pointer-events: none;
+        }
+
+        .spark {
+            position: absolute;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0;
+            animation: sparkAnim ease-in-out infinite;
+        }
+
+        @keyframes sparkAnim {
+            0%   { transform: scale(0) rotate(0);   opacity: 0; }
+            40%  { transform: scale(1) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* === BOTTOM FLOWERS ROW === */
+        .flowers-row {
+            margin-top: 20px;
+            font-size: clamp(20px, 6vw, 38px);
+            opacity: 0;
+            animation: slideUp .9s ease 2.6s forwards;
+            letter-spacing: 6px;
+            filter: drop-shadow(0 2px 6px rgba(232,54,93,0.3));
+        }
+
+        /* === CORNER DECO === */
+        .corner {
+            position: fixed;
+            font-size: clamp(50px, 14vw, 120px);
+            opacity: 0.08;
+            filter: blur(1px);
+            pointer-events: none;
+            z-index: 2;
+            animation: cornerFloat ease-in-out infinite;
+        }
+        .corner.tl { top: -10px; left: -10px; transform-origin: top left; }
+        .corner.tr { top: -10px; right: -10px; transform-origin: top right; }
+        .corner.bl { bottom: -10px; left: -10px; transform-origin: bottom left; }
+        .corner.br { bottom: -10px; right: -10px; transform-origin: bottom right; }
+
+        @keyframes cornerFloat {
+            0%,100% { transform: scale(1) rotate(0deg); }
+            50%     { transform: scale(1.08) rotate(6deg); }
+        }
+
+        /* === RIBBON BANNER === */
+        .ribbon {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            opacity: 0;
+            animation: slideUp .9s ease 3s forwards;
+            width: 90vw;
+            max-width: 400px;
+        }
+
+        .ribbon-inner {
+            background: linear-gradient(90deg, var(--deep), var(--rose), var(--deep));
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(10px, 3vw, 15px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 10px 24px;
+            clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+            white-space: nowrap;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+
+<!-- Falling petals -->
+<div class="petals-container" id="petals"></div>
+
+<!-- Corner roses -->
+<div class="corner tl" style="animation-duration:6s;">🌹</div>
+<div class="corner tr" style="animation-duration:7s; animation-delay:.8s;">🌷</div>
+<div class="corner bl" style="animation-duration:8s; animation-delay:.4s;">🌸</div>
+<div class="corner br" style="animation-duration:5.5s; animation-delay:1.2s;">🌺</div>
+
+<!-- Main card -->
+<div class="card">
+    <div class="eight-wrap">
+        <div class="eight">8</div>
+        <!-- Sparkles around the 8 -->
+        <div class="sparkles" id="sparkles"></div>
+    </div>
+
+    <div class="line"></div>
+    <div class="mart-text">Mart Qadınlar Günü</div>
+    <div class="tagline">Bütün qadınları təbrik edirik</div>
+    <div class="flowers-row">🌸 🌷 🌺 🌼 🌻</div>
+</div>
+
+<!-- Ribbon -->
+<div class="ribbon">
+    <div class="ribbon-inner">Xoşbəxtlik, sağlıq, sevgi</div>
+</div>
+
+<script>
+    /* ---- Falling petals ---- */
+    const petalColors = ['#e8365d','#f472b6','#ff8fab','#ffd6e0','#f5c842','#c9184a','#ff4d6d'];
+    const container = document.getElementById('petals');
+
+    const petalPaths = [
+        // Simple heart-ish petal
+        'M10 1 C5,-2 0,4 10,14 C20,4 15,-2 10,1Z',
+        // Round petal
+        'M10 0 C16,0 20,6 20,12 C20,18 16,22 10,20 C4,22 0,18 0,12 C0,6 4,0 10,0Z',
+        // Narrow petal
+        'M10 0 C13,5 15,12 10,22 C5,12 7,5 10,0Z',
+    ];
+
+    for (let i = 0; i < 28; i++) {
+        const div = document.createElement('div');
+        div.className = 'petal';
+        const size = 10 + Math.random() * 18;
+        const color = petalColors[Math.floor(Math.random() * petalColors.length)];
+        const path = petalPaths[Math.floor(Math.random() * petalPaths.length)];
+        const delay = Math.random() * 12;
+        const dur = 6 + Math.random() * 10;
+        const left = Math.random() * 100;
+
+        div.style.cssText = `left:${left}vw; animation-duration:${dur}s; animation-delay:${delay}s;`;
+        div.innerHTML = `<svg width="${size}" height="${size * 1.4}" viewBox="0 0 20 24" fill="${color}" opacity="${0.5 + Math.random()*0.5}"><path d="${path}"/></svg>`;
+        container.appendChild(div);
+    }
+
+    /* ---- Gold sparkles around 8 ---- */
+    const sparkContainer = document.getElementById('sparkles');
+    const sparkColors = ['#f5c842','#ffdd57','#ff8fab','#e8365d','#fff'];
+
+    for (let i = 0; i < 18; i++) {
+        const s = document.createElement('div');
+        s.className = 'spark';
+        const angle = (i / 18) * 360;
+        const radius = 45 + Math.random() * 55;
+        const rad = angle * Math.PI / 180;
+        const cx = 50 + radius * Math.cos(rad);
+        const cy = 50 + radius * Math.sin(rad);
+        const size = 3 + Math.random() * 6;
+        const delay = Math.random() * 3;
+        const dur = 1.5 + Math.random() * 2.5;
+        const color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+
+        s.style.cssText = `
+            left:${cx}%; top:${cy}%;
+            width:${size}px; height:${size}px;
+            background:${color};
+            animation-duration:${dur}s;
+            animation-delay:${delay}s;
+            box-shadow: 0 0 ${size*2}px ${color};
+        `;
+        sparkContainer.appendChild(s);
+    }
+
+    /* ---- Touch/cursor trail ---- */
+    function spawnTrail(x, y) {
+        if (Math.random() > 0.4) return;
+        const span = document.createElement('div');
+        const emojis = ['🌸','✨','💖','🌹','⭐','💕'];
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.cssText = `
+            position:fixed; left:${x - 10}px; top:${y - 10}px;
+            font-size:${14 + Math.random()*12}px;
+            pointer-events:none; z-index:999;
+            animation: trailFade .8s ease forwards;
+        `;
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 800);
+    }
+
+    document.addEventListener('mousemove', (e) => spawnTrail(e.clientX, e.clientY));
+    document.addEventListener('touchmove', (e) => {
+        Array.from(e.touches).forEach(t => spawnTrail(t.clientX, t.clientY));
+    }, { passive: true });
+
+    const style = document.createElement('style');
+    style.textContent = `@keyframes trailFade {
+        0%   { opacity:1; transform: scale(1) translateY(0); }
+        100% { opacity:0; transform: scale(0.3) translateY(-30px); }
+    }`;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
